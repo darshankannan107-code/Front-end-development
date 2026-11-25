@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#153d36">
+    <meta name="description" content="Browse home appliances at Sri Andavar Electricals. Ask about current prices, availability and wholesale orders.">
+    <title>Sri Andavar Electricals | Home Appliances</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --forest: #153d36;
+            --forest-deep: #102f2a;
+            --ink: #1e302a;
+            --muted: #78847e;
+            --cream: #f7f7f2;
+            --line: #e7e9e1;
+            --mint: #e7f0e9;
+            --lime: #d7ed78;
+            --orange: #e59c67;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .announcement {
+            background: var(--forest-deep);
+            color: #e2eee7;
+            font-size: .73rem;
+        }
+
+        .announcement-inner {
+            display: flex;
+            min-height: 34px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .announcement strong {
+            color: var(--lime);
+            font-weight: 650;
+        }
+
+        .store-nav {
+            position: sticky;
+            z-index: 1020;
+            top: 0;
+            border-bottom: 1px solid rgba(21, 61, 54, .08);
+            background: rgba(255, 255, 255, .95);
+            backdrop-filter: blur(15px);
+        }
+
+        .navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            color: var(--forest);
+            font-size: .96rem;
+            font-weight: 800;
+            letter-spacing: -.035em;
+            line-height: 1.15;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+            flex: 0 0 43px;
+            overflow: hidden;
+            border: 1px solid #e8e8df;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-caption {
+            display: block;
+            margin-top: 3px;
+            color: #78847d;
+            font-size: .62rem;
+            font-weight: 600;
+            letter-spacing: .015em;
+        }
+
+        .navbar-nav {
+            gap: clamp(4px, 1.3vw, 19px);
+        }
+
+        .navbar-nav .nav-link {
+            color: #4d5e55;
+            font-size: .81rem;
+            font-weight: 600;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link:focus {
+            color: #bf683b;
+        }
+
+        .nav-search {
+            display: flex;
+            width: min(230px, 100%);
+            min-height: 39px;
+            align-items: center;
+            gap: 8px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #fafbf8;
+            color: #849087;
+        }
+
+        .nav-search:focus-within {
+            border-color: #9ab5a3;
+            box-shadow: 0 0 0 3px rgba(21, 61, 54, .08);
+        }
+
+        .nav-search svg {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+        }
+
+        .nav-search input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            font-size: .74rem;
+        }
+
+        .nav-search input::placeholder {
+            color: #919a93;
+        }
+
+        .btn-basket {
+            display: inline-flex;
+            min-height: 39px;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+            border: 1px solid #dfe7df;
+            border-radius: 9px;
+            background: #f2f6ef;
+            color: var(--forest);
+            font-size: .77rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .btn-basket:hover {
+            border-color: var(--forest);
+            background: var(--forest);
+            color: white;
+        }
+
+        .basket-count {
+            display: grid;
+            min-width: 20px;
+            height: 20px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--lime);
+            color: var(--forest-deep);
+            font-size: .67rem;
+            font-weight: 800;
+        }
+
+        .navbar-toggler {
+            border-color: #e1e7df;
+            border-radius: 9px;
+            padding: 6px 9px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 .2rem rgba(21, 61, 54, .12);
+        }
+
+        .hero-wrap {
+            padding: 25px 0 0;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 410px;
+            overflow: hidden;
+            border-radius: 20px;
+            background:
+                radial-gradient(ellipse at 82% 86%, rgba(108, 151, 110, .25), transparent 30%),
+                linear-gradient(115deg, #153d36 0%, #1c4c41 58%, #2d5a48 100%);
+            color: white;
+        }
+
+        .hero::after {
+            position: absolute;
+            top: -220px;
+            right: 3%;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(239, 247, 230, .13);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            padding: clamp(38px, 6vw, 77px) 0 clamp(38px, 6vw, 70px) clamp(28px, 6.5vw, 86px);
+        }
+
+        .hero-label,
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #b9d1c1;
+            font-size: .68rem;
+            font-weight: 750;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+
+        .hero-label::before {
+            width: 19px;
+            height: 1px;
+            background: var(--lime);
+            content: "";
+        }
+
+        .hero h1 {
+            max-width: 590px;
+            margin: 20px 0 15px;
+            font-size: clamp(2.6rem, 5vw, 4.4rem);
+            font-weight: 650;
+            letter-spacing: -.065em;
+            line-height: 1.04;
+        }
+
+        .hero h1 span {
+            color: var(--lime);
+            font-weight: 550;
+        }
+
+        .hero-copy p {
+            max-width: 430px;
+            margin: 0;
+            color: #d1e0d5;
+            font-size: .94rem;
+            line-height: 1.75;
+        }
+
+        .btn-shop {
+            display: inline-flex;
+            min-height: 47px;
+            align-items: center;
+            gap: 19px;
+            padding: 0 17px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--lime);
+            color: var(--forest-deep);
+            font-size: .81rem;
+            font-weight: 750;
+            transition: transform .18s ease, background-color .18s ease;
+        }
+
+        .btn-shop:hover {
+            transform: translateY(-2px);
+            background: #e3f796;
+            color: var(--forest-deep);
+        }
+
+        .hero-proof {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-top: 25px;
+            color: #c3d6c9;
+            font-size: .72rem;
+        }
+
+        .hero-proof span::before {
+            margin-right: 6px;
+            color: var(--lime);
+            content: "✓";
+            font-weight: 800;
+        }
+
+        .hero-art {
+            position: absolute;
+            right: 5%;
+            bottom: 0;
+            width: min(40%, 425px);
+            height: 370px;
+            color: #193d35;
+        }
+
+        .hero-art .appliance {
+            position: absolute;
+            display: grid;
+            place-items: center;
+            border: 8px solid rgba(255, 255, 255, .72);
+            background: #e7eee2;
+            box-shadow: 0 25px 55px rgba(9, 29, 23, .23);
+        }
+
+        .hero-art .fan-hero {
+            top: 43px;
+            left: 13%;
+            width: 238px;
+            height: 238px;
+            transform: rotate(4deg);
+            border-radius: 50%;
+            background: #f4f4e9;
+        }
+
+        .hero-art .fan-hero svg {
+            width: 190px;
+            height: 190px;
+        }
+
+        .hero-art .kettle-hero {
+            right: 2%;
+            bottom: 34px;
+            width: 116px;
+            height: 130px;
+            transform: rotate(-7deg);
+            border-radius: 21px;
+            background: #e9eee2;
+        }
+
+        .hero-art .kettle-hero svg {
+            width: 90px;
+            height: 100px;
+        }
+
+        .hero-art-tag {
+            position: absolute;
+            top: 23px;
+            right: 1%;
+            z-index: 2;
+            padding: 9px 12px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 8px;
+            background: rgba(15, 48, 41, .8);
+            color: #f2f5e8;
+            font-size: .7rem;
+            font-weight: 650;
+            backdrop-filter: blur(8px);
+        }
+
+        .section-space {
+            padding: 68px 0;
+        }
+
+        .section-title {
+            margin: 0;
+            color: var(--forest);
+            font-size: clamp(1.7rem, 3vw, 2.25rem);
+            font-weight: 750;
+            letter-spacing: -.055em;
+        }
+
+        .section-eyebrow {
+            margin-bottom: 8px;
+            color: #9b704b;
+            font-size: .64rem;
+        }
+
+        .section-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: .83rem;
+        }
+
+        .department-card {
+            display: flex;
+            min-height: 150px;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 17px;
+            border: 1px solid transparent;
+            border-radius: 13px;
+            text-decoration: none;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+
+        .department-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(34, 55, 43, .1);
+        }
+
+        .department-cooling {
+            border-color: #dce8df;
+            background: #eaf1e9;
+        }
+
+        .department-kitchen {
+            border-color: #eee1d4;
+            background: #f4ede4;
+        }
+
+        .department-care {
+            border-color: #e2e4ef;
+            background: #eeeff5;
+        }
+
+        .department-entertainment {
+            border-color: #eedfe0;
+            background: #f5ebeb;
+        }
+
+        .department-icon {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, .72);
+            color: var(--forest);
+        }
+
+        .department-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .department-name {
+            margin-top: 13px;
+            color: var(--forest);
+            font-size: .91rem;
+            font-weight: 750;
+        }
+
+        .department-caption {
+            margin-top: 3px;
+            color: #78847d;
+            font-size: .68rem;
+        }
+
+        .products-section {
+            padding-top: 61px;
+            background: #f0f1eb;
+        }
+
+        .catalog-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin: 23px 0 21px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .filter-button {
+            min-height: 35px;
+            padding: 0 12px;
+            border: 1px solid #dcdfd6;
+            border-radius: 7px;
+            background: transparent;
+            color: #607066;
+            font-size: .73rem;
+            font-weight: 650;
+            transition: .15s ease;
+        }
+
+        .filter-button:hover,
+        .filter-button.active {
+            border-color: var(--forest);
+            background: var(--forest);
+            color: #fff;
+        }
+
+        .sort-note {
+            color: #879087;
+            font-size: .71rem;
+            white-space: nowrap;
+        }
+
+        .product-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid #e4e6de;
+            border-radius: 12px;
+            background: #fff;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(28, 51, 40, .1);
+        }
+
+        .product-art {
+            position: relative;
+            display: grid;
+            height: 190px;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .product-art::before {
+            position: absolute;
+            top: 17px;
+            right: 17px;
+            width: 135px;
+            height: 135px;
+            border: 1px solid rgba(25, 55, 42, .08);
+            border-radius: 50%;
+            content: "";
+        }
+
+        .art-green {
+            background: #edf2e8;
+        }
+
+        .art-yellow {
+            background: #f4f0e3;
+        }
+
+        .art-blue {
+            background: #eaf0f0;
+        }
+
+        .art-lilac {
+            background: #efeff4;
+        }
+
+        .art-peach {
+            background: #f5ece6;
+        }
+
+        .art-rose {
+            background: #f3ebeb;
+        }
+
+        .product-art svg {
+            position: relative;
+            z-index: 1;
+            width: 128px;
+            height: 128px;
+            filter: drop-shadow(0 13px 10px rgba(38, 53, 42, .12));
+            transition: transform .22s ease;
+        }
+
+        .product-card:hover .product-art svg {
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        .product-badge {
+            position: absolute;
+            z-index: 2;
+            top: 11px;
+            left: 11px;
+            padding: 5px 8px;
+            border: 1px solid rgba(21, 61, 54, .07);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, .8);
+            color: #576b5c;
+            font-size: .59rem;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 14px 14px 13px;
+        }
+
+        .product-category {
+            margin: 0 0 5px;
+            color: #8d978f;
+            font-size: .58rem;
+            font-weight: 750;
+            letter-spacing: .12em;
+        }
+
+        .product-name {
+            min-height: 22px;
+            margin: 0 0 12px;
+            color: #273a30;
+            font-size: .88rem;
+            font-weight: 750;
+            letter-spacing: -.02em;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 7px;
+        }
+
+        .price-request {
+            color: var(--forest);
+            font-size: .7rem;
+            font-weight: 750;
+        }
+
+        .add-button {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            place-items: center;
+            border: 1px solid #dce6db;
+            border-radius: 8px;
+            background: #f1f6ef;
+            color: var(--forest);
+            font-size: 1.2rem;
+            line-height: 1;
+            transition: .16s ease;
+        }
+
+        .add-button:hover {
+            border-color: var(--forest);
+            background: var(--forest);
+            color: white;
+        }
+
+        .catalog-note {
+            margin: 21px 0 0;
+            color: #848d84;
+            font-size: .71rem;
+            text-align: center;
+        }
+
+        .empty-results {
+            padding: 35px 10px;
+            color: var(--muted);
+            font-size: .86rem;
+            text-align: center;
+        }
+
+        .wholesale-section {
+            padding: 0 0 66px;
+            background: #f0f1eb;
+        }
+
+        .wholesale-panel {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            padding: clamp(21px, 4vw, 35px);
+            border: 1px solid #e1e5d9;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .wholesale-mark {
+            display: grid;
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            place-items: center;
+            border-radius: 14px;
+            background: #edf3e8;
+            color: var(--forest);
+        }
+
+        .wholesale-mark svg {
+            width: 29px;
+            height: 29px;
+        }
+
+        .wholesale-copy {
+            flex: 1;
+        }
+
+        .wholesale-copy h2 {
+            margin: 0;
+            color: var(--forest);
+            font-size: 1.35rem;
+            font-weight: 750;
+            letter-spacing: -.04em;
+        }
+
+        .wholesale-copy p {
+            max-width: 640px;
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: .76rem;
+            line-height: 1.65;
+        }
+
+        .btn-wholesale {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            gap: 11px;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--forest);
+            color: white;
+            font-size: .75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .btn-wholesale:hover {
+            background: #23584b;
+            color: white;
+        }
+
+        .site-footer {
+            padding: 42px 0 0;
+            background: var(--forest-deep);
+            color: #e7eee7;
+        }
+
+        .footer-brand {
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -.03em;
+        }
+
+        .footer-description,
+        .footer-contact {
+            max-width: 420px;
+            margin: 10px 0 0;
+            color: #b8cbbd;
+            font-size: .74rem;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            margin: 0 0 12px;
+            color: var(--lime);
+            font-size: .75rem;
+            font-weight: 750;
+        }
+
+        .footer-link {
+            display: block;
+            width: fit-content;
+            margin: 8px 0;
+            color: #c7d7ca;
+            font-size: .73rem;
+            text-decoration: none;
+        }
+
+        .footer-link:hover {
+            color: white;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 31px;
+            padding: 14px 0;
+            border-top: 1px solid rgba(240, 248, 238, .13);
+            color: #a9c0ae;
+            font-size: .66rem;
+        }
+
+        .basket-panel {
+            width: min(420px, 100vw) !important;
+        }
+
+        .basket-panel .offcanvas-header {
+            padding: 23px 22px 17px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .basket-panel .offcanvas-title {
+            color: var(--forest);
+            font-size: 1.25rem;
+            font-weight: 750;
+        }
+
+        .basket-panel .offcanvas-body {
+            padding: 17px 22px 22px;
+        }
+
+        .basket-empty {
+            color: var(--muted);
+            font-size: .82rem;
+            line-height: 1.65;
+        }
+
+        .basket-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .basket-item-name {
+            color: var(--ink);
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        .basket-item-category {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: .68rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .quantity-control button {
+            display: grid;
+            width: 27px;
+            height: 27px;
+            place-items: center;
+            border: 1px solid #dfe5dc;
+            border-radius: 7px;
+            background: #fff;
+            color: var(--forest);
+            font-size: 1rem;
+        }
+
+        .quantity-control button:hover {
+            background: #edf3e9;
+        }
+
+        .basket-summary {
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+        }
+
+        .basket-summary strong {
+            color: var(--forest);
+        }
+
+        .basket-summary p {
+            margin: 8px 0 15px;
+            color: var(--muted);
+            font-size: .7rem;
+            line-height: 1.55;
+        }
+
+        .btn-store {
+            min-height: 43px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--forest);
+            color: #fff;
+            font-size: .77rem;
+            font-weight: 700;
+        }
+
+        .btn-store:hover {
+            background: #23584b;
+            color: #fff;
+        }
+
+        .shop-toast {
+            border: 1px solid #dce7dc;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 10px 32px rgba(15, 47, 42, .16);
+        }
+
+        .shop-toast .toast-body {
+            color: var(--forest);
+            font-size: .8rem;
+            font-weight: 650;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(229, 156, 103, .65);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                padding: 10px 0 4px;
+            }
+
+            .navbar-collapse .nav-search {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .navbar-collapse .btn-basket {
+                margin-bottom: 5px;
+            }
+
+            .hero-copy {
+                padding-left: 38px;
+            }
+
+            .hero-art {
+                right: 0;
+                width: 43%;
+                transform: scale(.86);
+                transform-origin: right bottom;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-wrap {
+                padding-top: 15px;
+            }
+
+            .hero {
+                min-height: 0;
+            }
+
+            .hero-copy {
+                padding: 38px 26px 0;
+            }
+
+            .hero h1 {
+                max-width: 520px;
+                font-size: clamp(2.55rem, 8.8vw, 3.8rem);
+            }
+
+            .hero-copy p {
+                font-size: .86rem;
+            }
+
+            .hero-art {
+                position: relative;
+                right: auto;
+                width: min(365px, 100%);
+                height: 265px;
+                margin: 0 auto;
+                transform: scale(.72);
+                transform-origin: top center;
+            }
+
+            .hero-art .fan-hero {
+                top: 7px;
+                left: 17%;
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-art-tag {
+                top: 5px;
+                right: 2%;
+            }
+
+            .catalog-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .filters {
+                flex-wrap: nowrap;
+                width: 100%;
+                overflow-x: auto;
+                padding: 1px 2px 6px;
+                scrollbar-width: thin;
+            }
+
+            .filter-button {
+                flex: 0 0 auto;
+            }
+
+            .sort-note {
+                display: none;
+            }
+
+            .product-art {
+                height: clamp(138px, 39vw, 190px);
+            }
+
+            .product-art svg {
+                width: 112px;
+                height: 112px;
+            }
+
+            .product-info {
+                padding: 12px 10px;
+            }
+
+            .product-name {
+                font-size: .8rem;
+            }
+
+            .wholesale-panel {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 13px;
+            }
+
+            .wholesale-copy {
+                flex-basis: calc(100% - 69px);
+            }
+
+            .wholesale-copy h2 {
+                font-size: 1.2rem;
+            }
+
+            .btn-wholesale {
+                margin-left: 67px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .announcement-inner {
+                flex-wrap: wrap;
+                justify-content: center;
+                min-height: 40px;
+                gap: 1px 10px;
+                font-size: .64rem;
+            }
+
+            .navbar-brand {
+                font-size: .87rem;
+            }
+
+            .brand-caption {
+                font-size: .57rem;
+            }
+
+            .brand-logo {
+                width: 38px;
+                height: 38px;
+                flex-basis: 38px;
+            }
+
+            .hero-copy {
+                padding-right: 20px;
+                padding-left: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.45rem;
+            }
+
+            .section-space {
+                padding: 52px 0;
+            }
+
+            .department-card {
+                min-height: 137px;
+                padding: 13px;
+            }
+
+            .department-name {
+                font-size: .82rem;
+            }
+
+            .department-caption {
+                font-size: .62rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="announcement">
+        <div class="container announcement-inner">
+            <span>HOME COMFORT STARTS HERE</span>
+            <span><strong>Retail &amp; wholesale</strong> · Ask us about bulk orders</span>
+        </div>
+    </div>
+
+    <header class="store-nav">
+        <nav class="navbar navbar-expand-lg container py-2" aria-label="Main navigation">
+            <a class="navbar-brand" href="#home">
+                <span class="brand-logo"><img src="../Css/asset/shopping%20website/shop%20%20%20logo.jpeg" alt=""></span>
+                <span>Sri Andavar <span class="brand-caption">Electricals · Home Appliances</span></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#storeMenu" aria-controls="storeMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="storeMenu">
+                <ul class="navbar-nav mx-auto my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#departments">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Appliances</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#wholesale">Wholesale</a></li>
+                </ul>
+
+                <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+                    <label class="nav-search">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8" /><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+                        <span class="visually-hidden">Search appliances</span>
+                        <input id="product-search" type="search" placeholder="Find an appliance..." autocomplete="off">
+                    </label>
+                    <button class="btn btn-basket" type="button" data-bs-toggle="offcanvas" data-bs-target="#basketPanel" aria-controls="basketPanel">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="10" cy="20" r="1.3" fill="currentColor" /><circle cx="18" cy="20" r="1.3" fill="currentColor" /></svg>
+                        Basket <span id="basket-count" class="basket-count" aria-live="polite">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-wrap" id="home">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-copy">
+                        <span class="hero-label">Better days, made at home</span>
+                        <h1>Make room for <span>everyday comfort.</span></h1>
+                        <p>Find the appliances that make cooking, cleaning and relaxing feel a little easier. From our shop to your home.</p>
+                        <a class="btn btn-shop mt-4" href="#products">Explore home appliances <span aria-hidden="true">→</span></a>
+                        <div class="hero-proof"><span>Retail &amp; wholesale</span><span>Ask about current prices</span></div>
+                    </div>
+
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="hero-art-tag">A little comfort goes a long way</div>
+                        <div class="appliance fan-hero">
+                            <svg viewBox="0 0 180 180" fill="none">
+                                <path d="M90 73c-5-26-26-45-36-40-12 6 1 32 25 49" fill="#87a78e" />
+                                <path d="M97 86c26-5 45-26 40-36-6-12-32 1-49 25" fill="#b9c9a7" />
+                                <path d="M90 97c5 26 26 45 36 40 12-6-1-32-25-49" fill="#87a78e" />
+                                <path d="M83 90c-26 5-45 26-40 36 6 12 32-1 49-25" fill="#b9c9a7" />
+                                <circle cx="90" cy="90" r="12" fill="#e59c67" />
+                                <path d="M90 102v36m-18 0h36" stroke="#315847" stroke-width="6" stroke-linecap="round" />
+                                <path d="M80 141h20l-4 9H84l-4-9Z" fill="#315847" />
+                            </svg>
+                        </div>
+                        <div class="appliance kettle-hero">
+                            <svg viewBox="0 0 100 110" fill="none">
+                                <path d="M24 37h47v44a12 12 0 0 1-12 12H36a12 12 0 0 1-12-12V37Z" fill="#f8f6ec" stroke="#456b55" stroke-width="4" />
+                                <path d="M71 48h8a9 9 0 0 1 0 18h-8M35 30c-7-8 7-10 0-19m17 19c-7-8 7-10 0-19" stroke="#456b55" stroke-width="4" stroke-linecap="round" />
+                                <path d="M39 78h17" stroke="#e59c67" stroke-width="5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-space" id="departments">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+                    <div><span class="section-eyebrow">Take a look around</span><h2 class="section-title">Shop by department</h2></div>
+                    <p class="section-description">A handy pick for every room and routine.</p>
+                </div>
+                <div class="row g-3">
+                    <div class="col-6 col-lg-3"><a class="department-card department-cooling" href="#products" data-department-link="Cooling">
+                        <span class="department-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 12 8.6 4.7A3.1 3.1 0 0 1 12 3.1c1.8 0 3 1 3.2 2.6L12 12Zm0 0 7.3-3.4a3.1 3.1 0 0 1 1.6 3.4c0 1.8-1 3-2.6 3.2L12 12Zm0 0 3.4 7.3A3.1 3.1 0 0 1 12 20.9c-1.8 0-3-1-3.2-2.6L12 12Zm0 0-7.3 3.4A3.1 3.1 0 0 1 3.1 12c0-1.8 1-3 2.6-3.2L12 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="12" cy="12" r="1.8" fill="currentColor" /></svg></span>
+                        <span><span class="department-name">Cooling</span><span class="department-caption d-block">Fans &amp; fresh-air essentials</span></span>
+                    </a></div>
+                    <div class="col-6 col-lg-3"><a class="department-card department-kitchen" href="#products" data-department-link="Kitchen">
+                        <span class="department-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9h12l-1 11H7L6 9Zm2-3h8v3H8V6Zm2 0V4h4v2m-5 7v4m3-4v4m3-4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                        <span><span class="department-name">Kitchen</span><span class="department-caption d-block">Cook, blend &amp; brew</span></span>
+                    </a></div>
+                    <div class="col-6 col-lg-3"><a class="department-card department-care" href="#products" data-department-link="Home Care">
+                        <span class="department-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="currentColor" stroke-width="1.6" /><circle cx="12" cy="13" r="4.3" stroke="currentColor" stroke-width="1.6" /><path d="M8 6h2m2 0h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg></span>
+                        <span><span class="department-name">Home care</span><span class="department-caption d-block">Laundry &amp; daily helpers</span></span>
+                    </a></div>
+                    <div class="col-6 col-lg-3"><a class="department-card department-entertainment" href="#products" data-department-link="Entertainment">
+                        <span class="department-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6" /><path d="m9 22 3-4 3 4m-5-13 5 3-5 3V9Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+                        <span><span class="department-name">Entertainment</span><span class="department-caption d-block">Bring your favourite shows home</span></span>
+                    </a></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section section-space" id="products">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+                    <div><span class="section-eyebrow">Made for everyday living</span><h2 class="section-title">Home appliance picks</h2></div>
+                    <p class="section-description">Add items to your list and check prices with our team.</p>
+                </div>
+
+                <div class="catalog-toolbar">
+                    <div class="filters" role="group" aria-label="Filter appliances by department">
+                        <button class="filter-button active" type="button" data-filter="All" aria-pressed="true">All appliances</button>
+                        <button class="filter-button" type="button" data-filter="Cooling" aria-pressed="false">Cooling</button>
+                        <button class="filter-button" type="button" data-filter="Kitchen" aria-pressed="false">Kitchen</button>
+                        <button class="filter-button" type="button" data-filter="Home Care" aria-pressed="false">Home care</button>
+                        <button class="filter-button" type="button" data-filter="Entertainment" aria-pressed="false">Entertainment</button>
+                    </div>
+                    <span class="sort-note">8 essentials to get you started</span>
+                </div>
+
+                <div class="row g-3 g-lg-4" id="product-grid">
+                    <div class="col-6 col-lg-3 product-column" data-category="Cooling" data-search="ceiling fan cooling airflow">
+                        <article class="product-card">
+                            <div class="product-art art-green"><span class="product-badge">Cooling</span>
+                                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M80 67C76 43 59 28 49 32c-11 5 0 29 22 44m16-2c24-4 39-21 35-31-5-11-29 0-44 22m2 16c4 24 21 39 31 35 11-5 0-29-22-44m-16 2c-24 4-39 21-35 31 5 11 29 0 44-22" fill="#97af93" /><circle cx="80" cy="80" r="10" fill="#e59c67" /><path d="M80 90v34m-18 1h36" stroke="#335746" stroke-width="6" stroke-linecap="round" /></svg>
+                            </div>
+                            <div class="product-info"><p class="product-category">AIR &amp; COOLING</p><h3 class="product-name">Ceiling Fan</h3><div class="product-bottom"><span class="price-request">Ask for current price</span><button class="add-button" type="button" data-name="Ceiling Fan" data-category="Cooling" aria-label="Add Ceiling Fan to your list">+</button></div></div>
+                        </article>
+                    </div>
+                    <div class="col-6 col-lg-3 product-column" data-category="Cooling" data-search="table fan cooling portable">
+                        <article class="product-card">
+                            <div class="product-art art-blue"><span class="product-badge">Cooling</span>
+                                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><circle cx="80" cy="66" r="37" fill="#eff3ed" stroke="#47705a" stroke-width="5" /><path d="M80 57c-5-18-19-24-24-20-6 4 2 18 17 26m14-2c18-5 24-19 20-24-4-6-18 2-26 17m2 14c5 18 19 24 24 20 6-4-2-18-17-26m-14 2c-18 5-24 19-20 24 4 6 18-2 26-17" fill="#9eb99f" /><circle cx="80" cy="66" r="7" fill="#e59c67" /><path d="M80 104v28m-21 8h42l-8-8H67l-8 8Z" fill="#456951" /></svg>
+                            </div>
+                            <div class="product-info"><p class="product-category">AIR &amp; COOLING</p><h3 class="product-name">Table Fan</h3><div class="product-bottom"><span class="price-request">Ask for current price</span><button class="add-button" type="button" data-name="Table Fan" data-category="Cooling" aria-label="Add Table Fan to your list">+</button></div></div>
+                        </article>
+                    </div>
+                    <div class="col-6 col-lg-3 product-column" data-category="Kitchen" data-search="mixer grinder kitchen blending">
+                        <article class="product-card">
+                            <div class="product-art art-yellow"><span class="product-badge">Kitchen</span>
+                                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M51 47h57l-7 54H58l-7-54Z" fill="#d7e3cf" stroke="#456a54" stroke-width="4" stroke-linejoin="round" /><path d="M58 44h43l-4-15H62l-4 15Z" fill="#f4f3e8" stroke="#456a54" stroke-width="4" stroke-linejoin="round" /><path d="M67 68h25M72 85h15" stroke="#e59c67" stroke-width="5" stroke-linecap="round" /><path d="M54 103h51v26H54z" fill="#456a54" /><path d="M66 112h27" stroke="#d7ed78" stroke-width="4" stroke-linecap="round" /><path d="M69 27v-8h22v8" stroke="#456a54" stroke-width="4" stroke-linecap="round" /></svg>
+                            </div>
+                            <div class="product-info"><p class="product-category">KITCHEN ESSENTIALS</p><h3 class="product-name">Mixer Grinder</h3><div class="product-bottom"><span class="price-request">Ask for current price</span><button class="add-button" type="button" data-name="Mixer Grinder" data-category="Kitchen" aria-label="Add Mixer Grinder to your list">+</button></div></div>
+                        </article>
+                    </div>
+                    <div class="col-6 col-lg-3 product-column" data-category="Kitchen" data-search="electric kettle tea water kitchen">
+                        <article class="product-card">
+                            <div class="product-art art-peach"><span class="product-badge">Kitchen</span>
+                                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M45 58h67v57a15 15 0 0 1-15 15H60a15 15 0 0 1-15-15V58Z" fill="#f4f3e8" stroke="#456a54" stroke-width="4" /><path d="M112 72h10a13 13 0 0 1 0 26h-10M58 49c-8-10 8-13 0-24m24 24c-8-10 8-13 0-24" stroke="#456a54" stroke-width="4" stroke-linecap="round" /><path d="M61 102h25" stroke="#e59c67" stroke-width="5" stroke-linecap="round" /><path d="M52 136h58" stroke="#456a54" stroke-width="5" stroke-linecap="round" /></svg>
+                            </div>
+                            <div class="product-info"><p class="product-category">KITCHEN ESSENTIALS</p><h3 class="product-name">Electric Kettle</h3><div class="product-bottom"><span class="price-request">Ask for current price</span><button class="add-button" type="button" data-name="Electric Kettle" data-category="Kitchen" aria-label="Add Electric Kettle to your list">+</button></div></div>
+                        </article>
+                    </div>
+                    <div class="col-6 col-lg-3 product-column" data-category="Kitchen" data-search="induction cooktop stove kitchen">
+                        <article class="product-card">
+                            <div class="product-art art-lilac"><span class="product-badge">Kitchen</span>
+                                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><rect x="29" y="39" width="102" height="84" rx="12" fill="#f6f4ea" stroke="#466c56" stroke-width="4" /><circle cx="80" cy="77" r="25" stroke="#91ad94" stroke-width="4" /><circle cx="80" cy="77" r="17" stroke="#91ad94" stroke-width="3" /><path d="M54 107h27m11 0h15" stroke="#e59c67" stroke-width="5" stroke-linecap="round" /><path d="M48 132h64" stroke="#466c56" stroke-width="5" stroke-linecap="round" /></svg>
+                            </div>
+                            <div class="product-info"><p class="product-category">KITCHEN ESSENTIALS</p><h3 class="product-name">Induction Cooktop</h3><div class="product-bottom"><span class="price-request">Ask for current price</span><button class="add-button" type="button" data-name="Induction Cooktop" data-category="Kitchen" aria-label="Add Induction Cooktop to your list">+</button></div></div>
+                        </article>
+                    </div>
+                    <div class="col-6 col-lg-3 product-column" data-category="Home Care" data-search="washing machine laundry home care">
+                        <article class="product-card">
+                            <div class="product-art art-blue"><span class="product-badge">Home care</span>
+                                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><rect x="43" y="23" width="74" height="116" rx="11" fill="#f6f5eb" stroke="#466b57" stroke-width="4" /><path d="M46 51h68" stroke="#466b57" stroke-width="3" /><circle cx="80" cy="91" r="30" fill="#dceae3" stroke="#6b9276" stroke-width="4" /><circle cx="80" cy="91" r="22" stroke="#a3c4b5" stroke-width="4" /><circle cx="55" cy="37" r="3" fill="#e59c67" /><path d="M67 37h32" stroke="#9eaa9d" stroke-width="3" stroke-linecap="round" /><path d="M67 91c6-11 19-12 26-3" stroke="#fff" stroke-width="4" stroke-linecap="round" /></svg>
+                            </div>
+                            <div class="product-info"><p class="product-category">HOME CARE</p><h3 class="product-name">Washing Machine</h3><div class="product-bottom"><span class="price-request">Ask for current price</span><button class="add-button" type="button" data-name="Washing Machine" data-category="Home Care" aria-label="Add Washing Machine to your list">+</button></div></div>
+                        </article>
+                    </div>
+                    <div class="col-6 col-lg-3 product-column" data-category="Home Care" data-search="steam iron clothes home care">
+                        <article class="product-card">
+                            <div class="product-art art-rose"><span class="product-badge">Home care</span>
+                                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M36 103c7-28 29-48 61-48h13l18 57H43c-7 0-10-4-7-9Z" fill="#eff2e7" stroke="#466b57" stroke-width="4" stroke-linejoin="round" /><path d="M65 66V51c0-11 9-20 20-20h7c12 0 22 10 22 22v2" stroke="#466b57" stroke-width="7" stroke-linecap="round" /><path d="M57 100h47m-44 13 5 5m15-5 5 5m15-5 5 5" stroke="#e59c67" stroke-width="4" stroke-linecap="round" /></svg>
+                            </div>
+                            <div class="product-info"><p class="product-category">HOME CARE</p><h3 class="product-name">Steam Iron</h3><div class="product-bottom"><span class="price-request">Ask for current price</span><button class="add-button" type="button" data-name="Steam Iron" data-category="Home Care" aria-label="Add Steam Iron to your list">+</button></div></div>
+                        </article>
+                    </div>
+                    <div class="col-6 col-lg-3 product-column" data-category="Entertainment" data-search="led television tv entertainment">
+                        <article class="product-card">
+                            <div class="product-art art-lilac"><span class="product-badge">Entertainment</span>
+                                <svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><rect x="22" y="36" width="116" height="78" rx="9" fill="#e3ebe2" stroke="#456a54" stroke-width="4" /><rect x="29" y="43" width="102" height="64" rx="5" fill="#bed5c5" /><path d="M45 92c15-20 27-22 39-5 10 14 21 15 33-1" stroke="#f8f3e4" stroke-width="5" stroke-linecap="round" /><path d="m61 131 19-17 19 17m-31 0h24" stroke="#456a54" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </div>
+                            <div class="product-info"><p class="product-category">ENTERTAINMENT</p><h3 class="product-name">LED Television</h3><div class="product-bottom"><span class="price-request">Ask for current price</span><button class="add-button" type="button" data-name="LED Television" data-category="Entertainment" aria-label="Add LED Television to your list">+</button></div></div>
+                        </article>
+                    </div>
+                </div>
+                <p class="empty-results d-none" id="empty-results" role="status" aria-live="polite">No appliances match that search. Try another name or department.</p>
+                <p class="catalog-note">Product models, prices and availability can change. Please confirm details with Sri Andavar before ordering.</p>
+            </div>
+        </section>
+
+        <section class="wholesale-section" id="wholesale">
+            <div class="container">
+                <div class="wholesale-panel">
+                    <div class="wholesale-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 13h24v15H4zM8 13V8h16v5m-12 6h8m-8 5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+                    <div class="wholesale-copy">
+                        <h2>Shopping for a project or a team?</h2>
+                        <p>Retail shoppers and bulk buyers are welcome. Add appliances to your list, then visit the shop to check current prices, stock and wholesale options.</p>
+                    </div>
+                    <a class="btn btn-wholesale" href="#store-contact">Wholesale enquiries <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="store-contact">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-6">
+                    <div class="footer-brand">Sri Andavar Electricals</div>
+                    <p class="footer-description">Home appliances for the little routines and big moments. Browse online, then confirm current stock and pricing with us in store.</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2 class="footer-title">Shop</h2>
+                    <a class="footer-link" href="#departments">Departments</a>
+                    <a class="footer-link" href="#products">Home appliances</a>
+                    <a class="footer-link" href="#wholesale">Wholesale enquiries</a>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2 class="footer-title">A note for shoppers</h2>
+                    <p class="footer-contact">Use your basket as a shopping list. The team can confirm prices, availability and bulk options at the shop.</p>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>© <span id="current-year">2026</span> Sri Andavar Electricals</span><span>Everyday comfort, all under one roof.</span></div>
+        </div>
+    </footer>
+
+    <div class="offcanvas offcanvas-end basket-panel" tabindex="-1" id="basketPanel" aria-labelledby="basket-title">
+        <div class="offcanvas-header">
+            <h2 class="offcanvas-title" id="basket-title">Your appliance list <span id="basket-title-count">(0)</span></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close list"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <p class="basket-empty" id="basket-empty">Your list is empty. Add an appliance to get started.</p>
+            <div id="basket-items"></div>
+            <div class="basket-summary mt-auto">
+                <div class="d-flex justify-content-between gap-3"><span>Pricing</span><strong>Confirm in store</strong></div>
+                <p>Bring this list to the shop to check current prices, product availability and wholesale rates.</p>
+                <a class="btn btn-store w-100" href="#store-contact" data-bs-dismiss="offcanvas">Shop details <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="basket-toast" class="toast shop-toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="d-flex align-items-center">
+                <div class="toast-body" id="toast-message">Added to your list</div>
+                <button type="button" class="btn-close me-3" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const products = Array.from(document.querySelectorAll(".product-column"));
+        const filterButtons = Array.from(document.querySelectorAll(".filter-button"));
+        const searchInput = document.getElementById("product-search");
+        const basket = new Map();
+        let activeFilter = "All";
+
+        function updateCatalog() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visible = 0;
+
+            products.forEach((product) => {
+                const matchesCategory = activeFilter === "All" || product.dataset.category === activeFilter;
+                const matchesSearch = !query || (product.dataset.search + " " + product.querySelector(".product-name").textContent).toLowerCase().includes(query);
+                const show = matchesCategory && matchesSearch;
+                product.classList.toggle("d-none", !show);
+                if (show) visible += 1;
+            });
+
+            document.getElementById("empty-results").classList.toggle("d-none", visible > 0);
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                activeFilter = button.dataset.filter;
+                filterButtons.forEach((item) => {
+                    const selected = item === button;
+                    item.classList.toggle("active", selected);
+                    item.setAttribute("aria-pressed", String(selected));
+                });
+                updateCatalog();
+            });
+        });
+
+        document.querySelectorAll("[data-department-link]").forEach((link) => {
+            link.addEventListener("click", () => {
+                const filter = filterButtons.find((button) => button.dataset.filter === link.dataset.departmentLink);
+                if (filter) filter.click();
+            });
+        });
+
+        searchInput.addEventListener("input", updateCatalog);
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+                event.preventDefault();
+                searchInput.focus();
+            }
+        });
+
+        function renderBasket() {
+            const list = document.getElementById("basket-items");
+            const count = Array.from(basket.values()).reduce((total, item) => total + item.quantity, 0);
+            list.replaceChildren();
+
+            basket.forEach((item, name) => {
+                const row = document.createElement("div");
+                row.className = "basket-row";
+                const details = document.createElement("div");
+                const title = document.createElement("span");
+                title.className = "basket-item-name";
+                title.textContent = item.name;
+                const category = document.createElement("span");
+                category.className = "basket-item-category";
+                category.textContent = item.category;
+                details.append(title, category);
+
+                const controls = document.createElement("div");
+                controls.className = "quantity-control";
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.textContent = "−";
+                remove.setAttribute("aria-label", `Remove one ${item.name}`);
+                remove.addEventListener("click", () => changeQuantity(name, -1));
+                const quantity = document.createElement("span");
+                quantity.textContent = item.quantity;
+                const add = document.createElement("button");
+                add.type = "button";
+                add.textContent = "+";
+                add.setAttribute("aria-label", `Add one ${item.name}`);
+                add.addEventListener("click", () => changeQuantity(name, 1));
+                controls.append(remove, quantity, add);
+                row.append(details, controls);
+                list.append(row);
+            });
+
+            document.getElementById("basket-count").textContent = count;
+            document.getElementById("basket-title-count").textContent = `(${count})`;
+            document.getElementById("basket-empty").classList.toggle("d-none", count > 0);
+        }
+
+        function changeQuantity(name, difference) {
+            const item = basket.get(name);
+            if (!item) return;
+            item.quantity += difference;
+            if (item.quantity <= 0) basket.delete(name);
+            renderBasket();
+        }
+
+        const basketToast = bootstrap.Toast.getOrCreateInstance(document.getElementById("basket-toast"), { delay: 2100 });
+        document.querySelectorAll(".add-button").forEach((button) => {
+            button.addEventListener("click", () => {
+                const name = button.dataset.name;
+                const item = basket.get(name);
+                if (item) item.quantity += 1;
+                else basket.set(name, { name, category: button.dataset.category, quantity: 1 });
+                renderBasket();
+                document.getElementById("toast-message").textContent = `${name} added to your list`;
+                basketToast.show();
+            });
+        });
+
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
